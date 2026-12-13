@@ -9,6 +9,7 @@ export default defineConfig({
     defaultLocale: 'root',
     locales: { root: { label: '日本語', lang: 'ja' } },
     customCss: ['./src/styles/custom.css'],
+    head: [{ tag: 'script', attrs: { src: '/sawara-gunshi/genpon.js', defer: true } }],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tateana1978/sawara-gunshi' }],
     sidebar: [
       { label: 'はじめに', link: '/' },

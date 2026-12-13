@@ -63,3 +63,18 @@ table.dt td, table.dt th { white-space: nowrap; }
 .colophon { margin-top: 2.6rem !important; padding-top: 1rem; border-top: 1px solid var(--sl-color-gray-5); font-size: .82rem; line-height: 2; color: var(--sl-color-gray-3); font-family: var(--sl-font); }
 @media (max-width: 50rem) { .home-toc { grid-template-columns: 1fr; gap: 1.4rem; } }
 .home-toc .col > .lbl { margin-top: 0 !important; } .home-toc .col { margin-top: 0 !important; }
+
+/* ---- 原本頁ビューア ---- */
+a.pg { text-decoration: none; color: var(--sl-color-accent); border-bottom: 1px dotted currentColor; cursor: pointer; }
+a.pg:hover { background: var(--sl-color-accent-low); }
+.gp-panel { position: fixed; top: var(--sl-nav-height, 3.5rem); right: 0; bottom: 0; width: min(44vw, 640px); background: #f4f1ea; border-left: 1px solid var(--sl-color-gray-5); box-shadow: -8px 0 24px rgba(0,0,0,.12); transform: translateX(105%); transition: transform .22s ease; z-index: 50; display: flex; flex-direction: column; }
+.gp-panel.open { transform: none; }
+.gp-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border-bottom: 1px solid #ddd5c4; background: #fbf9f4; font-family: system-ui, sans-serif; font-size: .85rem; color: #333; }
+.gp-cap { flex: 1; font-weight: 600; }
+.gp-bar button, .gp-bar a { border: 1px solid #cfc6b3; background: #fff; color: #333; border-radius: 4px; padding: .2rem .6rem; font-size: .8rem; cursor: pointer; text-decoration: none; }
+.gp-body { flex: 1; overflow: auto; padding: .8rem; text-align: center; }
+.gp-body img { max-width: 100%; height: auto; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+@media (min-width: 72rem) { html.gp-on .main-frame { padding-right: min(44vw, 640px); } }
+@media (max-width: 50rem) { .gp-panel { width: 100vw; } }
+html.gp-on .right-sidebar-container { display: none; }
+@media (min-width: 72rem) { html.gp-on .main-frame { padding-right: min(44vw, 640px); } html.gp-on .main-pane { width: 100%; } }

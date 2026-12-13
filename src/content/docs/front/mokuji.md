@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-<p class="mk"><span class="pg" id="p-目次-一">〔原本 目次 一〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一" href="/sawara-gunshi/genpon/p0027.webp" data-pdf="27" title="原本の頁を表示">〔原本 目次 一〕</a></p>
 
 ## 前編
 
@@ -53,7 +53,7 @@ sidebar:
 
 <p class="ti"><span>県道―軌道―郡道―町村道―鉄道―車輌</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-二">〔原本 目次 二〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-二" href="/sawara-gunshi/genpon/p0028.webp" data-pdf="28" title="原本の頁を表示">〔原本 目次 二〕</a></p>
 
 <p class="ts"><span>第二節　河川沿岸</span><span class="tp">一〇九</span></p>
 
@@ -105,7 +105,7 @@ sidebar:
 
 <p class="ti"><span>郡農会の沿革―農会議員―本郡農会経費―技手の設置―模範農場―採種圃―町村農会―各町村農会経費―農事小組合―〔一字判読困難〕農会―産業組合</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-三">〔原本 目次 三〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-三" href="/sawara-gunshi/genpon/p0029.webp" data-pdf="29" title="原本の頁を表示">〔原本 目次 三〕</a></p>
 
 <p class="ts"><span>第十一節　産業功労者</span><span class="tp">二二四</span></p>
 
@@ -167,7 +167,7 @@ sidebar:
 
 ## 後編
 
-<p class="mk"><span class="pg" id="p-目次-四">〔原本 目次 四〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-四" href="/sawara-gunshi/genpon/p0030.webp" data-pdf="30" title="原本の頁を表示">〔原本 目次 四〕</a></p>
 
 ### 樋井川村
 
@@ -221,7 +221,7 @@ sidebar:
 
 <p class="ts"><span>第一節　小学校の沿革</span><span class="tp">三一</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-五">〔原本 目次 五〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-五" href="/sawara-gunshi/genpon/p0031.webp" data-pdf="31" title="原本の頁を表示">〔原本 目次 五〕</a></p>
 
 <p class="ts"><span>第二節　学齢児童</span><span class="tp">三三</span></p>
 
@@ -289,7 +289,7 @@ sidebar:
 
 <p class="ts"><span>第一節　築漁</span><span class="tp">八九</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-六">〔原本 目次 六〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-六" href="/sawara-gunshi/genpon/p0032.webp" data-pdf="32" title="原本の頁を表示">〔原本 目次 六〕</a></p>
 
 <p class="ts"><span>第二節　江切漁</span><span class="tp">九一</span></p>
 
@@ -355,7 +355,7 @@ sidebar:
 
 <p class="ts"><span>第一節　耕地</span><span class="tp">一四三</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-七">〔原本 目次 七〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-七" href="/sawara-gunshi/genpon/p0033.webp" data-pdf="33" title="原本の頁を表示">〔原本 目次 七〕</a></p>
 
 <p class="ts"><span>第二節　灌漑水利</span><span class="tp">一四九</span></p>
 
@@ -423,7 +423,7 @@ sidebar:
 
 <p class="tc"><span>第二章　行政</span><span class="tp">一八九</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-八">〔原本 目次 八〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-八" href="/sawara-gunshi/genpon/p0034.webp" data-pdf="34" title="原本の頁を表示">〔原本 目次 八〕</a></p>
 
 <p class="ts"><span>第一節　村自治の由来および機関</span><span class="tp">一八九</span></p>
 
@@ -491,7 +491,7 @@ sidebar:
 
 <p class="ts"><span>第三節　土地</span><span class="tp">二三六</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-九">〔原本 目次 九〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-九" href="/sawara-gunshi/genpon/p0035.webp" data-pdf="35" title="原本の頁を表示">〔原本 目次 九〕</a></p>
 
 <p class="ts"><span>第四節　戸口</span><span class="tp">二三七</span></p>
 
@@ -559,7 +559,7 @@ sidebar:
 
 <p class="ts"><span>第二節　地勢</span><span class="tp">二九〇</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一〇">〔原本 目次 一〇〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一〇" href="/sawara-gunshi/genpon/p0036.webp" data-pdf="36" title="原本の頁を表示">〔原本 目次 一〇〕</a></p>
 
 <p class="ts"><span>第三節　土地</span><span class="tp">二九二</span></p>
 
@@ -627,7 +627,7 @@ sidebar:
 
 <p class="ts"><span>第二節　寺院</span><span class="tp">三三八</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一一">〔原本 目次 一一〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一一" href="/sawara-gunshi/genpon/p0037.webp" data-pdf="37" title="原本の頁を表示">〔原本 目次 一一〕</a></p>
 
 <p class="ts"><span>第三節　史蹟・名勝</span><span class="tp">三四二</span></p>
 
@@ -695,7 +695,7 @@ sidebar:
 
 <p class="ts"><span>第一節　伝染病</span><span class="tp">三八七</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一二">〔原本 目次 一二〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一二" href="/sawara-gunshi/genpon/p0038.webp" data-pdf="38" title="原本の頁を表示">〔原本 目次 一二〕</a></p>
 
 <p class="ts"><span>第二節　伝染病院および火葬場</span><span class="tp">三八八</span></p>
 
@@ -763,7 +763,7 @@ sidebar:
 
 <p class="ts"><span>第三節　教員および児童</span><span class="tp">四三二</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一三">〔原本 目次 一三〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一三" href="/sawara-gunshi/genpon/p0039.webp" data-pdf="39" title="原本の頁を表示">〔原本 目次 一三〕</a></p>
 
 <p class="ts"><span>第四節　補習教育</span><span class="tp">四三六</span></p>
 
@@ -829,7 +829,7 @@ sidebar:
 
 <p class="ts"><span>第五節　蚕糸</span><span class="tp">四七九</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一四">〔原本 目次 一四〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一四" href="/sawara-gunshi/genpon/p0040.webp" data-pdf="40" title="原本の頁を表示">〔原本 目次 一四〕</a></p>
 
 <p class="tc"><span>第五章　水産業</span><span class="tp">四八〇</span></p>
 
@@ -897,7 +897,7 @@ sidebar:
 
 <p class="ts"><span>第三節　諸税および負担</span><span class="tp">五四〇</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一五">〔原本 目次 一五〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一五" href="/sawara-gunshi/genpon/p0041.webp" data-pdf="41" title="原本の頁を表示">〔原本 目次 一五〕</a></p>
 
 <p class="tc"><span>第三章　農業</span><span class="tp">五四一</span></p>
 
@@ -965,7 +965,7 @@ sidebar:
 
 <p class="ts"><span>第五節　職業</span><span class="tp">五八四</span></p>
 
-<p class="mk"><span class="pg" id="p-目次-一六">〔原本 目次 一六〕</span></p>
+<p class="mk"><a class="pg" id="p-目次-一六" href="/sawara-gunshi/genpon/p0042.webp" data-pdf="42" title="原本の頁を表示">〔原本 目次 一六〕</a></p>
 
 <p class="ts"><span>第六節　交通</span><span class="tp">五八五</span></p>
 
