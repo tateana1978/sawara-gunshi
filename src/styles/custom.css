@@ -21,3 +21,26 @@ p.ts { margin: .2em 0 0 1.5em !important; display: flex; justify-content: space-
 p.ti { margin: 0 0 .3em 3em !important; font-size: .85em; color: var(--sl-color-gray-2); line-height: 1.6 !important; }
 .tp { font-size: .85em; color: var(--sl-color-gray-3); padding-left: 1em; }
 table.dt td, table.dt th { white-space: nowrap; }
+
+/* ---- 和風トップページ ---- */
+:root { --sl-color-accent-low: #f3e2dc; --sl-color-accent: #a4322a; --sl-color-accent-high: #5e1c17; }
+:root[data-theme='dark'] { --sl-color-accent-low: #3a1714; --sl-color-accent: #d8705f; --sl-color-accent-high: #f6d6cf; }
+.site-title { font-family: var(--sl-font); letter-spacing: .08em; }
+[data-has-hero] .main-frame { background:
+  radial-gradient(ellipse at 75% 20%, rgba(164,50,42,.06), transparent 55%),
+  linear-gradient(#fbf8f1, #f6f1e6); }
+:root[data-theme='dark'] [data-has-hero] .main-frame { background: linear-gradient(#1d1b18, #17150f); }
+.hero { padding-block: 3.5rem 2.5rem; gap: 3rem; }
+.hero h1 { font-family: var(--sl-font); letter-spacing: .18em; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.25; }
+.hero h1 .sub { display: block; font-size: .42em; letter-spacing: .5em; color: var(--sl-color-accent); margin-top: .5rem; font-weight: 600; }
+.hero .tagline { font-family: var(--sl-font); line-height: 2; color: var(--sl-color-gray-2); max-width: 32em; }
+.hero img.daisen, .hero picture img { max-height: 30rem; width: auto; justify-self: center;
+  padding: 1.6rem 1.4rem; background: #fffdf7; border: 1px solid #e3d9c4;
+  box-shadow: 0 1px 0 #fff inset, 0 18px 40px -18px rgba(70,40,20,.45), 0 3px 8px rgba(70,40,20,.12);
+  border-radius: 2px; }
+:root[data-theme='dark'] .hero img.daisen { background: #f4efe2; }
+[data-has-hero] .card { background: rgba(255,255,255,.65); border-color: #e3d9c4; }
+:root[data-theme='dark'] [data-has-hero] .card { background: rgba(255,255,255,.03); }
+@media (max-width: 50rem) { .hero img.daisen { max-height: 20rem; padding: 1rem; } }
+.hero img.daisen { height: 30rem !important; width: auto !important; max-width: 100%; object-fit: contain; aspect-ratio: auto 466 / 877; }
+@media (max-width: 50rem) { .hero img.daisen { height: 20rem !important; } }
