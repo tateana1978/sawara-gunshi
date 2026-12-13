@@ -2,6 +2,8 @@
 title: 早良郡志 現代語訳
 description: 大正12年刊『早良郡志』の現代語訳デジタル版（試作）
 template: splash
+next: false
+prev: false
 hero:
   title: 早良郡志<span class="sub">現代語訳</span>
   image:
@@ -15,32 +17,41 @@ hero:
       link: /sawara-gunshi/front/mokuji/
       variant: minimal
 ---
-import { Card, CardGrid } from '@astrojs/starlight/components';
 
-<CardGrid>
-  <Card title="ページごとに軽く読める" icon="open-book">
-    前編は章・節ごと、後編は町村ごとにページを分けています。必要なところだけを開くので、スマートフォンでも軽く読めます。
-  </Card>
-  <Card title="本全体を全文検索" icon="magnifier">
-    右上の検索窓（またはキーボードの「/」）から、地名・人名・寺社名などを本全体から検索できます。
-  </Card>
-  <Card title="原本の頁と対応" icon="document">
-    本文中の〔原本 ○頁〕の印は原本の頁の始まりを示します。引用の際は原本の頁でお示しください。
-  </Card>
-  <Card title="図版・統計表" icon="seti:image">
-    写真と細かい統計表は原本の図版をそのまま掲げています。図版をクリックすると拡大して表示します。
-  </Card>
-</CardGrid>
+<section class="home-toc" aria-label="収録内容">
+<div class="col">
+<h2 class="lbl">前付</h2>
+<ul>
+<li><a href="/sawara-gunshi/front/jo/"><span class="t">序</span></a></li>
+<li><a href="/sawara-gunshi/front/hanrei/"><span class="t">凡例</span></a></li>
+<li><a href="/sawara-gunshi/front/kuchie/"><span class="t">口絵</span></a></li>
+<li><a href="/sawara-gunshi/front/mokuji/"><span class="t">目次</span></a></li>
+</ul>
+</div>
+<div class="col">
+<h2 class="lbl">前編　郡の部</h2>
+<ul>
+<li><a href="/sawara-gunshi/zenpen/ch01/01-ichi/"><span class="n">第一章</span><span class="t">総説</span></a></li><li class="todo"><span class="n">第二章</span><span class="t">行政</span><span class="st">準備中</span></li><li class="todo"><span class="n">第三章</span><span class="t">交通水利</span><span class="st">準備中</span></li><li class="todo"><span class="n">第四章</span><span class="t">産業</span><span class="st">準備中</span></li><li class="todo"><span class="n">第五章</span><span class="t">教化</span><span class="st">準備中</span></li><li class="todo"><span class="n">第六章</span><span class="t">防衛賑恤</span><span class="st">準備中</span></li><li class="todo"><span class="n">第七章</span><span class="t">社寺史蹟名勝</span><span class="st">準備中</span></li>
+</ul>
+</div>
+<div class="col">
+<h2 class="lbl">後編　町村の部</h2>
+<ul class="two">
+<li class="todo"><span class="t">樋井川村</span><span class="st">準備中</span></li><li class="todo"><span class="t">原村</span><span class="st">準備中</span></li><li class="todo"><span class="t">田隈村</span><span class="st">準備中</span></li><li class="todo"><span class="t">入部村</span><span class="st">準備中</span></li><li class="todo"><span class="t">脇山村</span><span class="st">準備中</span></li><li class="todo"><span class="t">内野村</span><span class="st">準備中</span></li><li class="todo"><span class="t">金武村</span><span class="st">準備中</span></li><li class="todo"><span class="t">壱岐村</span><span class="st">準備中</span></li><li class="todo"><span class="t">姪浜町</span><span class="st">準備中</span></li><li class="todo"><span class="t">残島村</span><span class="st">準備中</span></li><li class="todo"><span class="t">西新町</span><span class="st">準備中</span></li>
+</ul>
+</div>
+</section>
 
-## この訳について
+<section class="home-notes">
+<h2 class="lbl">この訳について</h2>
+<ol>
+<li>原本の内容を省略・要約せず、そのまま現代語に改めた。</li>
+<li>本文中の〔原本 ○頁〕は原本の頁の始まりを示す。引用の際は原本の頁による。</li>
+<li>写真と細かい統計表は原本の図版を掲げた。図版を押すと拡大する。</li>
+<li>漢文の碑文・古文書は現代語の大意を示し、漢詩・和歌は原文のまま図版で掲げた。</li>
+<li>判読できない文字は〔一字判読困難〕、読みの確かでないものは〔判読不確実〕、原文の誤りと思われるものは〔原文のまま〕とした。</li>
+<li>本全体の語句は、上部の検索窓から探すことができる。</li>
+</ol>
+</section>
 
-- 原本の内容を省略・要約せず、そのまま現代語に改めています。
-- 漢文の碑文・古文書は、現代語の大意を枠囲みで示しています。漢詩・和歌は原文のまま図版で掲げています。
-- 判読できない文字は〔一字判読困難〕、読みが確かでないものは〔判読不確実〕、原文の誤りと思われるものは〔原文のまま〕と注記しています。
-- 地名・人名・数値は原本の表記によります。現在の地名や行政区分とは異なります。
-
-## 現在の公開範囲（試作版）
-
-序・凡例・口絵・目次と、前編第一章「総説」を公開しています。前編の残りの章と後編の各町村は順次追加します。
-
-<p class="small">原本：福岡県早良郡役所 編『早良郡志』大正12年（1923）刊。底本画像は Google によりデジタル化されたもの（Digitized by Google）を用いています。現代語訳：油山古墳研究室（試作）。</p>
+<p class="colophon">原本　福岡県早良郡役所編『早良郡志』大正十二年（一九二三）刊<br/>底本画像　Digitized by Google<br/>現代語訳　油山古墳研究室（試作版）</p>
