@@ -78,3 +78,17 @@ a.pg:hover { background: var(--sl-color-accent-low); }
 @media (max-width: 50rem) { .gp-panel { width: 100vw; } }
 html.gp-on .right-sidebar-container { display: none; }
 @media (min-width: 72rem) { html.gp-on .main-frame { padding-right: min(44vw, 640px); } html.gp-on .main-pane { width: 100%; } }
+
+/* ---- 右側の「目次」枠の開閉 ---- */
+#starlight__on-this-page { display: flex; align-items: center; justify-content: space-between; }
+.toc-close { border: 1px solid var(--sl-color-gray-5); background: transparent; color: var(--sl-color-gray-3); border-radius: 4px; width: 1.7rem; height: 1.7rem; font-size: .8rem; line-height: 1; cursor: pointer; }
+.toc-close:hover { color: var(--sl-color-accent); border-color: var(--sl-color-accent); }
+.toc-tab { display: none; }
+@media (min-width: 72rem) {
+  html.toc-off .right-sidebar-container { display: none; }
+  html.toc-off .toc-tab { display: block; position: fixed; right: 0; top: calc(var(--sl-nav-height, 3.5rem) + 1.5rem); z-index: 40;
+    writing-mode: vertical-rl; letter-spacing: .3em; padding: .8rem .45rem; border: 1px solid var(--sl-color-gray-5); border-right: 0;
+    border-radius: 6px 0 0 6px; background: var(--sl-color-bg-nav); color: var(--sl-color-gray-2); font-family: var(--sl-font); font-size: .85rem; cursor: pointer; box-shadow: -2px 2px 8px rgba(0,0,0,.08); }
+  html.toc-off .toc-tab:hover { color: var(--sl-color-accent); }
+  html.gp-on .toc-tab { display: none !important; }
+}
