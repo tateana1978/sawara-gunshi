@@ -92,3 +92,22 @@ html.gp-on .right-sidebar-container { display: none; }
   html.toc-off .toc-tab:hover { color: var(--sl-color-accent); }
   html.gp-on .toc-tab { display: none !important; }
 }
+
+/* ---- 読み上げ ---- */
+.rd-bar { position: sticky; top: calc(var(--sl-nav-height, 3.5rem) + .3rem); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem;
+  margin: 0 0 1.4rem; padding: .45rem .7rem; background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 6px;
+  font-family: system-ui, sans-serif; font-size: .82rem; color: var(--sl-color-gray-2); }
+.rd-bar button { border: 1px solid var(--sl-color-gray-4); background: var(--sl-color-bg); color: var(--sl-color-white); border-radius: 4px; padding: .2rem .7rem; cursor: pointer; font-size: .82rem; }
+.rd-bar .rd-play { border-color: var(--sl-color-accent); color: var(--sl-color-accent); font-weight: 600; min-width: 7.5em; }
+.rd-bar.on .rd-play { background: var(--sl-color-accent); color: #fff; }
+.rd-bar select { font-size: .8rem; padding: .1rem; }
+.rd-bar .rd-hint { display: none; color: var(--sl-color-gray-3); }
+.rd-bar.on .rd-hint { display: inline; }
+.rd-bar .rd-next { margin-left: auto; color: var(--sl-color-accent); font-weight: 600; }
+.sl-markdown-content > * + .rd-bar { margin-top: 0; }
+::highlight(rd) { background-color: #ffe9a8; color: #000; }
+.rd-cur { background: #fff4cc; outline: 2px solid #ffe08a; }
+:root[data-theme='dark'] .rd-cur { background: #4a3e10; outline-color: #7a6418; }
+ruby.yomi rt { display: none; font-size: .5em; color: var(--sl-color-gray-3); font-family: system-ui, sans-serif; }
+html.ruby-on ruby.yomi rt { display: ruby-text; }
+@media (max-width: 50rem) { .rd-bar { top: var(--sl-nav-height, 3.5rem); border-radius: 0; } .rd-bar .rd-hint { display: none !important; } }

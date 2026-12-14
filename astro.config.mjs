@@ -12,6 +12,7 @@ export default defineConfig({
     head: [
       { tag: 'script', attrs: { src: '/sawara-gunshi/genpon.js', defer: true } },
       { tag: 'script', attrs: { src: '/sawara-gunshi/toc-toggle.js' } },
+      { tag: 'script', attrs: { src: '/sawara-gunshi/reader.js', defer: true } },
     ],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tateana1978/sawara-gunshi' }],
     sidebar: [
