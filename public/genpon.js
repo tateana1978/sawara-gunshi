@@ -1,5 +1,5 @@
 (() => {
-  const BASE = '/sawara-gunshi/genpon/', MIN = 1, MAX = 108;
+  const BASE = '/sawara-gunshi/genpon/', MIN = 1, MAX = 1042;
   let panel, img, cap, cur = 0;
   const pad = n => String(n).padStart(4, '0');
   function build() {
