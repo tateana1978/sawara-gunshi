@@ -12,7 +12,6 @@ export default defineConfig({
     head: [
       { tag: 'link', attrs: { rel: 'manifest', href: '/sawara-gunshi/manifest.webmanifest' } },
       { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/sawara-gunshi/icons/apple-touch-icon.png' } },
-      { tag: 'meta', attrs: { name: 'theme-color', content: '#a4322a' } },
       { tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' } },
       { tag: 'meta', attrs: { name: 'mobile-web-app-capable', content: 'yes' } },
       { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: '早良郡志' } },
