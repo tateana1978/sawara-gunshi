@@ -114,3 +114,15 @@ html.ruby-on ruby.yomi rt { display: ruby-text; }
 
 /* 目次の章・節リンク：見た目は元のまま */
 .sl-markdown-content a.tl { color: inherit; text-decoration: none; }
+
+/* ホーム画面アイコン追加ボタン（トップページ右上・スマホのみ） */
+.pwa-btn { display: inline-flex; align-items: center; gap: .3em; margin-left: .5rem; padding: .3em .6em; border: 1px solid var(--sl-color-accent); border-radius: 999px; background: var(--sl-color-bg-nav); color: var(--sl-color-accent); font: 600 .8rem/1 system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.pwa-btn img { border-radius: 4px; }
+.pwa-dlg { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; padding: 1rem; }
+.pwa-box { background: var(--sl-color-bg); color: var(--sl-color-text); max-width: 26rem; width: 100%; border-radius: 12px; padding: 1.2rem 1.2rem 1rem; text-align: center; font-family: system-ui, sans-serif; font-size: .92rem; line-height: 1.7; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.pwa-box img { border-radius: 12px; }
+.pwa-box .pwa-t { font-weight: 700; font-size: 1.05rem; margin: .4rem 0; }
+.pwa-box .pwa-s { font-size: .8rem; color: var(--sl-color-gray-3); }
+.pwa-b { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
+.pwa-b button { padding: .45em 1.1em; border-radius: 6px; border: 1px solid var(--sl-color-accent); background: transparent; color: var(--sl-color-accent); font-weight: 600; cursor: pointer; }
+.pwa-b .pwa-ok { background: var(--sl-color-accent); color: #fff; }

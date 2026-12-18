@@ -1,0 +1,17 @@
+{
+  "name": "早良郡志 現代語訳",
+  "short_name": "早良郡志",
+  "description": "大正12年刊『早良郡志』の現代語訳デジタル版",
+  "lang": "ja",
+  "start_url": "/sawara-gunshi/",
+  "scope": "/sawara-gunshi/",
+  "display": "standalone",
+  "background_color": "#f6efe0",
+  "theme_color": "#a4322a",
+  "icons": [
+    { "src": "/sawara-gunshi/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/sawara-gunshi/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/sawara-gunshi/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/sawara-gunshi/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
