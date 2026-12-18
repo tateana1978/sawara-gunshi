@@ -1,7 +1,8 @@
 (() => {
   const synth = window.speechSynthesis;
   const content = document.querySelector('.sl-markdown-content');
-  if (!content || !synth || document.querySelector('[data-has-hero]')) return;
+  if (!content || document.querySelector('[data-has-hero]')) return;
+  const canSpeak = !!(synth && window.SpeechSynthesisUtterance);
   const BASE = '/sawara-gunshi/';
   let dict = {}, keys = [], items = [], idx = 0, playing = false, rate = 1.0, voice = null, utter = null;
   const HL = ('highlights' in CSS) ? CSS.highlights : null;
@@ -14,7 +15,7 @@
     for (const p of pref) { const v = vs.find(x => p.test(x.name)); if (v) return v; }
     return vs[0] || null;
   }
-  voice = pickVoice(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => { voice = pickVoice(); };
+  if (canSpeak) { voice = pickVoice(); } if (canSpeak && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => { voice = pickVoice(); };
 
   // ---------- 読み辞書 → ふりがな（各ページ初出のみ表示） ----------
   function addRuby() {
@@ -84,9 +85,9 @@
     utter.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled' && playing) { idx++; speak(); } };
     synth.speak(utter);
   }
-  function play(from) { synth.cancel(); if (from !== undefined) idx = from; playing = true; ui(); speak(); }
-  function pause() { playing = false; synth.cancel(); ui(); }
-  function stop() { playing = false; synth.cancel(); idx = 0; if (HL) HL.delete('rd'); document.querySelectorAll('.rd-cur').forEach(e => e.classList.remove('rd-cur')); ui(); }
+  function play(from) { if (!canSpeak) return; synth.cancel(); if (from !== undefined) idx = from; playing = true; ui(); speak(); }
+  function pause() { playing = false; canSpeak && synth.cancel(); ui(); }
+  function stop() { playing = false; canSpeak && synth.cancel(); idx = 0; if (HL) HL.delete('rd'); document.querySelectorAll('.rd-cur').forEach(e => e.classList.remove('rd-cur')); ui(); }
   function finish() {
     playing = false; ui(); if (HL) HL.delete('rd');
     const next = document.querySelector('.pagination-links a[rel="next"]');
@@ -127,5 +128,6 @@
     addRuby(); collect();
   }).catch(() => collect());
   content.before(bar); ui();
-  addEventListener('pagehide', () => synth.cancel());
+  if (!canSpeak) { bar.querySelectorAll('.rd-play, .rd-stop, .rd-rate').forEach(e => e.hidden = true); bar.querySelector('.rd-hint').textContent = 'このブラウザは音声読み上げに対応していません（Chrome・Safari・Edgeで開くと使えます）。'; }
+  addEventListener('pagehide', () => canSpeak && synth.cancel());
 })();
