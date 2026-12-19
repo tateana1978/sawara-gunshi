@@ -22,6 +22,7 @@ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #888;border
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 4px 20px #0003;z-index:6;font-size:14px;text-align:center}
 .lb{font-weight:700;font-size:14px;color:#1b1b1b;background:#ffffffd9;padding:1px 7px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px #0003}
 .lb.m{font-weight:600;font-size:12px;background:#3b2a1ad0;color:#fff}
+.lb.lm{font-weight:600;font-size:12px;background:#17324de6;color:#fff;border-radius:999px;padding:2px 9px}
 body.nolab .lb{display:none}
 @media(max-width:700px){#note{display:none}#leg{grid-template-columns:repeat(3,auto)}h1{font-size:15px}}
 </style>
@@ -31,14 +32,14 @@ body.nolab .lb{display:none}
   <h1>『早良郡志』の町村 立体地図</h1>
   <div class="ctl">
     <label>高さの強調 <input id="ex" type="range" min="1" max="5" step="0.5" value="3"> <b id="exv">3</b>倍</label>
-    <label><input id="lab" type="checkbox" checked> 地名</label>
+    <label><input id="lab" type="checkbox" checked> 地名・建物</label>
     <button id="rs" type="button">視点を戻す</button>
     <a href="/sawara-gunshi/">現代語訳サイトへ</a>
   </div>
 </header>
 <div id="v"></div>
 <div id="leg"></div>
-<div id="note">ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ</div>
+<div id="note">初めは北（博多湾側）から南の脊振山地を望む向きです。ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ。建物の位置は住所からのおおよそです。</div>
 <div id="msg">標高データを読み込んでいます…</div>
 
 <script type="importmap">
@@ -54,7 +55,7 @@ const TW = (X1 - X0) * 256, TH = (Y1 - Y0) * 256;               // 1024 × 1536 
 const MPP = 156543.034 / 2 ** Z * Math.cos(33.54 * Math.PI / 180); // 1画素あたりの実距離(m)
 const STEP = 2;                                                   // メッシュの間引き
 const COL = {'樋井川村':'#e8a6a6','原村':'#f2c48d','田隈村':'#f5e08a','入部村':'#b9dc8f','脇山村':'#8fcfa5','内野村':'#8fcfcf','金武村':'#9db8e8','壱岐村':'#b8a6e0','姪浜町':'#e0a6d6','残島村':'#a6c9e0','西新町':'#d9b38c'};
-const LAB = {"樋井川村":[130.38201,33.53679],"原村":[130.34594,33.56303],"田隈村":[130.35679,33.53132],"入部村":[130.33187,33.51442],"脇山村":[130.36443,33.46628],"内野村":[130.31194,33.4842],"金武村":[130.31124,33.52743],"壱岐村":[130.30898,33.56527],"姪浜町":[130.318,33.588],"残島村":[130.305,33.628],"西新町":[130.3529,33.58141]};
+const LAB = {"樋井川村":[130.38201,33.53679],"原村":[130.34594,33.56303],"田隈村":[130.35679,33.53132],"入部村":[130.33187,33.51442],"脇山村":[130.36443,33.46628],"内野村":[130.31194,33.4842],"金武村":[130.31124,33.52743],"壱岐村":[130.30898,33.56527],"姪浜町":[130.318,33.588],"残島村":[130.305,33.628],"西新町":[130.3585,33.5768]};
 document.getElementById('leg').innerHTML = Object.entries(COL).map(([k, c]) => `<span style="--c:${c}">${k}</span>`).join('') + `<span style="--c:#e3e3e3">対象外</span>`;
 
 // 経緯度 → テクスチャ画素
@@ -128,16 +129,55 @@ Object.entries(LAB).forEach(([k, [lon, lat]]) => addLabel(k, lon, lat));
   if (best[2] > 100) { const el = document.createElement('div'); el.className = 'lb m'; el.textContent = `油山 ${Math.round(best[2])}m`;
     const o = new CSS2DObject(el); o.userData = { x: best[0], y: best[1] }; scene.add(o); labels.push(o); } }
 
+
+// 現在のランドマーク（位置は住所からのおおよそ）
+const LM = [
+  { n: '福岡大学', lon: 130.3647, lat: 33.5494, k: 'pin', h: 150 },
+  { n: '福岡タワー', lon: 130.3517, lat: 33.5933, k: 'tower', h: 234 },
+  { n: '福岡市博物館', lon: 130.3510, lat: 33.5898, k: 'pin', h: 90 },
+  { n: 'みずほPayPayドーム福岡', lon: 130.3622, lat: 33.5952, k: 'dome', h: 68 },
+];
+const lmObjs = [];
+const red = new THREE.MeshLambertMaterial({ color: 0x17324d });
+LM.forEach(m => {
+  const x = px(m.lon), y = py(m.lat), g = new THREE.Group();
+  if (m.k === 'tower') {
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 3, 1, 12).translate(0, .5, 0), new THREE.MeshLambertMaterial({ color: 0x9fb4c8 })));
+  } else if (m.k === 'dome') {
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xc9ced4 })));
+  } else {
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, 1, 8).translate(0, .5, 0), red));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 12), red); ball.name = 'ball'; g.add(ball);
+  }
+  scene.add(g);
+  const el = document.createElement('div'); el.className = 'lb lm'; el.textContent = m.n;
+  const o = new CSS2DObject(el); scene.add(o);
+  lmObjs.push({ m, x, y, g, o });
+});
+function placeLM(ex) {
+  lmObjs.forEach(({ m, x, y, g, o }) => {
+    const ground = hAt(x, y) / MPP * ex, hh = m.h / MPP * ex;
+    g.position.set(x - TW / 2, ground, y - TH / 2);
+    if (m.k === 'tower') g.children[0].scale.set(1, Math.max(hh, 12), 1);
+    else if (m.k === 'dome') g.children[0].scale.set(216 / 2 / MPP, Math.max(hh, 3), 216 / 2 / MPP);
+    else { const H = Math.max(hh, 22); g.children[0].scale.set(1, H, 1); g.getObjectByName('ball').position.y = H; }
+    const top = m.k === 'tower' ? Math.max(hh, 12) : m.k === 'dome' ? 10 : Math.max(hh, 22);
+    const lift = { '福岡タワー': 95, '福岡市博物館': 38, 'みずほPayPayドーム福岡': -6 }[m.n] ?? 14;
+    o.position.set(x - TW / 2, ground + top + lift, y - TH / 2);
+  });
+}
+
 function setEx(ex) {
   for (let i = 0; i < pos.count; i++) pos.setY(i, base[i] * ex);
   pos.needsUpdate = true; geo.computeVertexNormals();
   labels.forEach(o => o.position.set(o.userData.x - TW / 2, hAt(o.userData.x, o.userData.y) / MPP * ex + 25, o.userData.y - TH / 2));
+  placeLM(ex);
 }
 const exI = document.getElementById('ex'), exV = document.getElementById('exv');
 exI.oninput = () => { exV.textContent = exI.value; setEx(+exI.value); };
 setEx(+exI.value);
 document.getElementById('lab').onchange = e => document.body.classList.toggle('nolab', !e.target.checked);
-function home() { cam.position.set(-250, 850, 1550); ctl.target.set(0, 0, 60); ctl.update(); }
+function home() { cam.position.set(0, 900, -1500); ctl.target.set(0, 0, 120); ctl.update(); }
 document.getElementById('rs').onclick = home; home();
 
 function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
