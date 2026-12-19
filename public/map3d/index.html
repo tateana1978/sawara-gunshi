@@ -133,8 +133,8 @@ Object.entries(LAB).forEach(([k, [lon, lat]]) => addLabel(k, lon, lat));
 // 現在のランドマーク（位置は住所からのおおよそ）
 const LM = [
   { n: '福岡大学', lon: 130.3647, lat: 33.5494, k: 'pin', h: 150 },
-  { n: '福岡タワー', lon: 130.3517, lat: 33.5933, k: 'tower', h: 234 },
-  { n: '福岡市博物館', lon: 130.3510, lat: 33.5898, k: 'pin', h: 90 },
+  { n: '西南学院大学', lon: 130.3560, lat: 33.5845, k: 'pin', h: 120 },
+  { n: '姪浜駅', lon: 130.3240, lat: 33.5839, k: 'pin', h: 90 },
   { n: 'みずほPayPayドーム福岡', lon: 130.3622, lat: 33.5952, k: 'dome', h: 68 },
 ];
 const lmObjs = [];
@@ -162,7 +162,7 @@ function placeLM(ex) {
     else if (m.k === 'dome') g.children[0].scale.set(216 / 2 / MPP, Math.max(hh, 3), 216 / 2 / MPP);
     else { const H = Math.max(hh, 22); g.children[0].scale.set(1, H, 1); g.getObjectByName('ball').position.y = H; }
     const top = m.k === 'tower' ? Math.max(hh, 12) : m.k === 'dome' ? 10 : Math.max(hh, 22);
-    const lift = { '福岡タワー': 95, '福岡市博物館': 38, 'みずほPayPayドーム福岡': -6 }[m.n] ?? 14;
+    const lift = { '西南学院大学': -4, '姪浜駅': 34, 'みずほPayPayドーム福岡': -6 }[m.n] ?? 14;
     o.position.set(x - TW / 2, ground + top + lift, y - TH / 2);
   });
 }
