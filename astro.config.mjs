@@ -19,6 +19,7 @@ export default defineConfig({
       { tag: 'script', attrs: { src: '/sawara-gunshi/pwa.js?v=20261218b', defer: true } },
       { tag: 'script', attrs: { src: '/sawara-gunshi/genpon.js?v=20261218', defer: true } },
       { tag: 'script', attrs: { src: '/sawara-gunshi/toc-toggle.js?v=20261218' } },
+      { tag: 'script', attrs: { src: '/sawara-gunshi/crumb.js?v=20261219', defer: true } },
       { tag: 'script', attrs: { src: '/sawara-gunshi/reader.js?v=20261218', defer: true } },
     ],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tateana1978/sawara-gunshi' }],
