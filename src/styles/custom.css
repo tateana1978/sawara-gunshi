@@ -139,3 +139,5 @@ html.ruby-on ruby.yomi rt { display: ruby-text; }
   html.has-crumb { scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--sl-mobile-toc-height) + 1.6rem); }
   html.has-crumb mobile-starlight-toc .dropdown { max-height: calc(85vh - var(--sl-nav-height) - var(--sl-mobile-toc-height) - 1.6rem); }
 }
+/* 音声非対応ブラウザでの案内（スマホでも表示） */
+.rd-bar.rd-warn .rd-hint { display: block !important; flex-basis: 100%; color: #b3261e; font-size: .85rem; line-height: 1.5; }

@@ -128,6 +128,15 @@
     addRuby(); collect();
   }).catch(() => collect());
   content.before(bar); ui();
-  if (!canSpeak) { bar.querySelectorAll('.rd-play, .rd-stop, .rd-rate').forEach(e => e.hidden = true); bar.querySelector('.rd-hint').textContent = 'このブラウザは音声読み上げに対応していません（Chrome・Safari・Edgeで開くと使えます）。'; }
+  // 音声に対応しないブラウザ（LINEなどアプリ内ブラウザ）でもボタンは常に表示し、押したときに案内する
+  function noSpeech() {
+    const ua = navigator.userAgent;
+    const inApp = / Line\//i.test(ua) ? 'LINE' : /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua) ? 'アプリ' : '';
+    bar.querySelector('.rd-hint').textContent = inApp
+      ? inApp + 'の中のブラウザでは音声が使えません。右上（または右下）のメニューから「ブラウザで開く」を選び、Chrome・Safariで開いてください。'
+      : 'このブラウザは音声読み上げに対応していません。Chrome・Safari・Edgeで開くと使えます。';
+    bar.classList.add('rd-warn');
+  }
+  if (!canSpeak) { bar.querySelector('.rd-play').onclick = noSpeech; bar.querySelector('.rd-stop').onclick = noSpeech; }
   addEventListener('pagehide', () => canSpeak && synth.cancel());
 })();
