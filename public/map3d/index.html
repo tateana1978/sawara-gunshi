@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早良郡志の町村 立体地図</title>
+<meta name="description" content="『早良郡志』（大正12年）の11町村のおおよその範囲を、国土地理院の標高データで立体表示した地図。">
+<style>
+:root{color-scheme:light;--ink:#1d2a33;--bar:#ffffffe8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:#cfe0ea}
+#v{position:fixed;inset:0}
+header{position:fixed;top:0;left:0;right:0;padding:10px 14px;background:var(--bar);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;z-index:5;border-bottom:1px solid #0001}
+h1{font-size:17px;margin:0;font-weight:700}
+header a{color:#7a2a20;font-size:13px}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.ctl input[type=range]{width:110px;vertical-align:middle}
+button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer;min-height:36px}
+#leg{position:fixed;left:10px;bottom:10px;background:var(--bar);padding:8px 10px;border-radius:8px;font-size:12px;z-index:5;display:grid;grid-template-columns:repeat(2,auto);gap:2px 12px;max-width:calc(100vw - 20px)}
+#leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+#note{position:fixed;right:10px;bottom:10px;max-width:330px;background:var(--bar);padding:8px 10px;border-radius:8px;font-size:11px;line-height:1.5;z-index:5;color:#445}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 4px 20px #0003;z-index:6;font-size:14px;text-align:center}
+.lb{font-weight:700;font-size:14px;color:#1b1b1b;background:#ffffffd9;padding:1px 7px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px #0003}
+.lb.m{font-weight:600;font-size:12px;background:#3b2a1ad0;color:#fff}
+body.nolab .lb{display:none}
+@media(max-width:700px){#note{display:none}#leg{grid-template-columns:repeat(3,auto)}h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>『早良郡志』の町村 立体地図</h1>
+  <div class="ctl">
+    <label>高さの強調 <input id="ex" type="range" min="1" max="5" step="0.5" value="3"> <b id="exv">3</b>倍</label>
+    <label><input id="lab" type="checkbox" checked> 地名</label>
+    <button id="rs" type="button">視点を戻す</button>
+    <a href="/sawara-gunshi/">現代語訳サイトへ</a>
+  </div>
+</header>
+<div id="v"></div>
+<div id="leg"></div>
+<div id="note">ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ</div>
+<div id="msg">標高データを読み込んでいます…</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const Z = 13, X0 = 7060, X1 = 7064, Y0 = 3282, Y1 = 3288;      // 標高タイルの範囲（テクスチャと同じ）
+const TW = (X1 - X0) * 256, TH = (Y1 - Y0) * 256;               // 1024 × 1536 画素
+const MPP = 156543.034 / 2 ** Z * Math.cos(33.54 * Math.PI / 180); // 1画素あたりの実距離(m)
+const STEP = 2;                                                   // メッシュの間引き
+const COL = {'樋井川村':'#e8a6a6','原村':'#f2c48d','田隈村':'#f5e08a','入部村':'#b9dc8f','脇山村':'#8fcfa5','内野村':'#8fcfcf','金武村':'#9db8e8','壱岐村':'#b8a6e0','姪浜町':'#e0a6d6','残島村':'#a6c9e0','西新町':'#d9b38c'};
+const LAB = {"樋井川村":[130.38201,33.53679],"原村":[130.34594,33.56303],"田隈村":[130.35679,33.53132],"入部村":[130.33187,33.51442],"脇山村":[130.36443,33.46628],"内野村":[130.31194,33.4842],"金武村":[130.31124,33.52743],"壱岐村":[130.30898,33.56527],"姪浜町":[130.318,33.588],"残島村":[130.305,33.628],"西新町":[130.3529,33.58141]};
+document.getElementById('leg').innerHTML = Object.entries(COL).map(([k, c]) => `<span style="--c:${c}">${k}</span>`).join('') + `<span style="--c:#e3e3e3">対象外</span>`;
+
+// 経緯度 → テクスチャ画素
+const px = lon => ((lon + 180) / 360 * 2 ** Z - X0) * 256;
+const py = lat => { const r = lat * Math.PI / 180; return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** Z - Y0) * 256; };
+
+// ---- 標高タイルを読む（国土地理院 dem_png）----
+const elev = new Float32Array(TW * TH);
+function loadTile(x, y) {
+  return new Promise(res => {
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, 256, 256).data;
+      const ox = (x - X0) * 256, oy = (y - Y0) * 256;
+      for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+        const k = (j * 256 + i) * 4, v = d[k] * 65536 + d[k + 1] * 256 + d[k + 2];
+        const h = v === 8388608 ? 0 : (v < 8388608 ? v * 0.01 : (v - 16777216) * 0.01);
+        elev[(oy + j) * TW + ox + i] = Math.max(h, 0);
+      }
+      res(true);
+    };
+    im.onerror = () => res(false);
+    im.src = `https://cyberjapandata.gsi.go.jp/xyz/dem_png/${Z}/${x}/${y}.png`;
+  });
+}
+const jobs = [];
+for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) jobs.push(loadTile(x, y));
+const ok = (await Promise.all(jobs)).filter(Boolean).length;
+const msg = document.getElementById('msg');
+if (ok === 0) msg.textContent = '標高データを読み込めなかったため、平らな地図で表示しています。';
+else msg.remove();
+const hAt = (x, y) => elev[Math.min(TH - 1, Math.max(0, Math.round(y))) * TW + Math.min(TW - 1, Math.max(0, Math.round(x)))];
+
+// ---- 描画 ----
+const host = document.getElementById('v');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
+const lr = new CSS2DRenderer(); lr.domElement.style.cssText = 'position:absolute;top:0;pointer-events:none'; host.appendChild(lr.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#cfe0ea');
+const cam = new THREE.PerspectiveCamera(40, 1, 1, 20000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49;
+
+const cols = TW / STEP, rows = TH / STEP;
+const geo = new THREE.PlaneGeometry(TW, TH, cols, rows);
+geo.rotateX(-Math.PI / 2);                        // x:東, z:南, y:上
+const pos = geo.attributes.position, base = new Float32Array(pos.count);
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i) + TW / 2, z = pos.getZ(i) + TH / 2;
+  base[i] = hAt(x, z) / MPP;                      // 標高を画素単位に
+}
+const tex = new THREE.TextureLoader().load('villages.jpg');
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const mat = new THREE.MeshLambertMaterial({ map: tex });
+const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-600, 900, -400); scene.add(sun);
+
+// 地名
+const labels = [];
+function addLabel(text, lon, lat, cls = '') {
+  const el = document.createElement('div'); el.className = 'lb ' + cls; el.textContent = text;
+  const o = new CSS2DObject(el); const x = px(lon), y = py(lat);
+  o.userData = { x, y }; scene.add(o); labels.push(o);
+}
+Object.entries(LAB).forEach(([k, [lon, lat]]) => addLabel(k, lon, lat));
+// 油山：近くの最高点に置く
+{ let best = [0, 0, -1]; const cx = px(130.37), cy = py(33.52);
+  for (let y = cy - 120; y < cy + 120; y += 2) for (let x = cx - 120; x < cx + 120; x += 2) { const h = hAt(x, y); if (h > best[2]) best = [x, y, h]; }
+  if (best[2] > 100) { const el = document.createElement('div'); el.className = 'lb m'; el.textContent = `油山 ${Math.round(best[2])}m`;
+    const o = new CSS2DObject(el); o.userData = { x: best[0], y: best[1] }; scene.add(o); labels.push(o); } }
+
+function setEx(ex) {
+  for (let i = 0; i < pos.count; i++) pos.setY(i, base[i] * ex);
+  pos.needsUpdate = true; geo.computeVertexNormals();
+  labels.forEach(o => o.position.set(o.userData.x - TW / 2, hAt(o.userData.x, o.userData.y) / MPP * ex + 25, o.userData.y - TH / 2));
+}
+const exI = document.getElementById('ex'), exV = document.getElementById('exv');
+exI.oninput = () => { exV.textContent = exI.value; setEx(+exI.value); };
+setEx(+exI.value);
+document.getElementById('lab').onchange = e => document.body.classList.toggle('nolab', !e.target.checked);
+function home() { cam.position.set(-250, 850, 1550); ctl.target.set(0, 0, 60); ctl.update(); }
+document.getElementById('rs').onclick = home; home();
+
+function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+renderer.setAnimationLoop(() => { ctl.update(); renderer.render(scene, cam); lr.render(scene, cam); });
+</script>
+</body>
+</html>
