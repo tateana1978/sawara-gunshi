@@ -24,6 +24,12 @@ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #888;border
 .lb.m{font-weight:600;font-size:12px;background:#3b2a1ad0;color:#fff}
 .lb.lm{font-weight:600;font-size:12px;background:#17324de6;color:#fff;border-radius:999px;padding:2px 9px}
 body.nolab .lb{display:none}
+.lb.r{font-weight:600;font-size:13px;background:#1f6fa3e6;color:#fff}
+body.fly header,body.fly #leg,body.fly #note{display:none}
+#go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font-size:18px;padding:16px 26px;background:#17324d;color:#fff;border:0;border-radius:10px;box-shadow:0 6px 24px #0004}
+#fcap{position:fixed;left:24px;bottom:24px;z-index:6;color:#fff;background:#0009;padding:6px 14px;border-radius:6px;font-size:15px;display:none}
+body.fly #fcap{display:block}
+
 @media(max-width:700px){#note{display:none}#leg{grid-template-columns:repeat(3,auto)}h1{font-size:15px}}
 </style>
 </head>
@@ -34,12 +40,14 @@ body.nolab .lb{display:none}
     <label>高さの強調 <input id="ex" type="range" min="1" max="5" step="0.5" value="3"> <b id="exv">3</b>倍</label>
     <label><input id="lab" type="checkbox" checked> 地名・建物</label>
     <button id="rs" type="button">視点を戻す</button>
+    <a href="#fly">室見川を空撮</a>
     <a href="/sawara-gunshi/">現代語訳サイトへ</a>
   </div>
 </header>
 <div id="v"></div>
 <div id="leg"></div>
 <div id="note">初めは北（博多湾側）から南の脊振山地を望む向きです。ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ。建物の位置は住所からのおおよそです。</div>
+<div id="fcap"></div>
 <div id="msg">標高データを読み込んでいます…</div>
 
 <script type="importmap">
@@ -180,9 +188,53 @@ document.getElementById('lab').onchange = e => document.body.classList.toggle('n
 function home() { cam.position.set(0, 900, -1500); ctl.target.set(0, 0, 120); ctl.update(); }
 document.getElementById('rs').onclick = home; home();
 
+
+// ---- 空撮モード（#fly）：室見川の上流から河口へ。画面録画して動画素材にする ----
+// 経由点は流域の町名代表点からのおおよそ（川筋そのものではない）
+const RIVER = [['曲渕',130.2998,33.4906],['石釜',130.3119,33.4799],['内野',130.3380,33.5010],['西入部',130.3260,33.5170],['四箇',130.3280,33.5285],['次郎丸',130.3300,33.5510],['南庄',130.3350,33.5745],['室見川河口',130.3385,33.5905]];
+const SHOW = ['曲渕','石釜','四箇','次郎丸','室見川河口'];
+let fly = null;
+function startFly() {
+  if (fly) return;
+  document.body.classList.add('fly'); ctl.enabled = false;
+  const ex = +exI.value;
+  RIVER.filter(r => SHOW.includes(r[0])).forEach(([n, lon, lat]) => { const x = px(lon), y = py(lat);
+    const el = document.createElement('div'); el.className = 'lb r'; el.textContent = n;
+    const o = new CSS2DObject(el); o.position.set(x - TW / 2, hAt(x, y) / MPP * ex + 22, y - TH / 2); scene.add(o); });
+  const H = 560;
+  const pts = RIVER.map(([, lon, lat]) => { const x = px(lon), y = py(lat); return new THREE.Vector3(x - TW / 2, 0, y - TH / 2); });
+  // 先頭の手前・末尾の先に1点ずつ足して、出だしと終わりを滑らかに
+  pts.unshift(pts[0].clone().add(pts[0].clone().sub(pts[1]).setLength(120)));
+  pts.push(pts.at(-1).clone().add(pts.at(-1).clone().sub(pts.at(-2)).setLength(30)));
+  const path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const gnd = v => hAt(v.x + TW / 2, v.z + TH / 2) / MPP * ex;
+  const DUR = 48;
+  fly = { t0: performance.now(), path, gnd, H, DUR, first: true };
+  document.getElementById('fcap').textContent = '室見川　上流（曲渕）から河口へ　※川筋はおおよそ';
+}
+function stepFly() {
+  if (!fly) return false;
+  const k = Math.min(1, (performance.now() - fly.t0) / 1000 / fly.DUR);
+  const u = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;        // ゆっくり出てゆっくり止まる
+  const a = fly.path.getPointAt(Math.min(u, 1)), b = fly.path.getPointAt(Math.min(u + 0.04, 1));
+  const back = a.clone().sub(b).setLength(620);                     // 進む向きの後ろ上から見下ろす
+  const camP = a.clone().add(back); camP.y = Math.max(fly.gnd(a), fly.gnd(camP)) + fly.H;
+  const tgt = b.clone(); tgt.y = fly.gnd(b);
+  const f = fly.first ? 1 : 0.08; fly.first = false;
+  cam.position.lerp(camP, f); ctl.target.lerp(tgt, f); cam.lookAt(ctl.target);
+  return true;
+}
+if (location.hash === '#fly') {
+  const go = document.createElement('button'); go.id = 'go'; go.textContent = '▶ 空撮を始める（先に画面録画を開始）';
+  document.body.appendChild(go);
+  go.onclick = () => { go.remove(); setTimeout(startFly, 1500); };
+  document.body.classList.add('fly');
+}
+addEventListener('hashchange', () => location.reload());
+
 function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
-renderer.setAnimationLoop(() => { ctl.update(); renderer.render(scene, cam); lr.render(scene, cam); });
+renderer.setAnimationLoop(() => { if (!stepFly()) ctl.update(); renderer.render(scene, cam); lr.render(scene, cam); });
 </script>
 </body>
 </html>
