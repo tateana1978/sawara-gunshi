@@ -33,9 +33,9 @@ body.fly header,body.fly #leg,body.fly #note{display:none}
 #fcap{position:fixed;left:24px;bottom:24px;z-index:6;color:#fff;background:#0009;padding:6px 14px;border-radius:6px;font-size:15px;display:none}
 body.fly #fcap{display:block}
 body.shot #fcap{display:none}
-body.shot .lb{font-size:21px;padding:2px 10px}
+body.shot .lb{font-size:23px;padding:3px 11px}
 body.shot .lb.rv{font-size:20px}
-body.shot .lb.rv.big{font-size:28px}
+body.shot .lb.rv.big{font-size:32px}
 body.shot .lb.lm,body.shot .lb.m{font-size:17px}
 
 @media(max-width:700px){#note{display:none}#leg{grid-template-columns:repeat(3,auto)}h1{font-size:15px}}
@@ -66,10 +66,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-const Z = 13, X0 = 7060, X1 = 7064, Y0 = 3282, Y1 = 3288;      // 標高タイルの範囲（テクスチャと同じ）
+const WIDE = location.search.includes('wide');                 // 広域版（糸島〜那珂川・板付まで。航空写真の動画用）
+const Z = 13, X0 = WIDE ? 7056 : 7060, X1 = WIDE ? 7068 : 7064, Y0 = WIDE ? 3280 : 3282, Y1 = WIDE ? 3292 : 3288;      // 標高タイルの範囲（テクスチャと同じ）
 const TW = (X1 - X0) * 256, TH = (Y1 - Y0) * 256;               // 1024 × 1536 画素
 const MPP = 156543.034 / 2 ** Z * Math.cos(33.54 * Math.PI / 180); // 1画素あたりの実距離(m)
-const STEP = 2;                                                   // メッシュの間引き
+const STEP = WIDE ? 4 : 2;                                                   // メッシュの間引き
 const COL = {'樋井川村':'#e8a6a6','原村':'#f2c48d','田隈村':'#f5e08a','入部村':'#b9dc8f','脇山村':'#8fcfa5','内野村':'#8fcfcf','金武村':'#9db8e8','壱岐村':'#b8a6e0','姪浜町':'#e0a6d6','残島村':'#a6c9e0','西新町':'#d9b38c'};
 const LAB = {"樋井川村":[130.38201,33.53679],"原村":[130.34594,33.56303],"田隈村":[130.35679,33.53132],"入部村":[130.33187,33.51442],"脇山村":[130.36443,33.46628],"内野村":[130.31194,33.4842],"金武村":[130.31124,33.52743],"壱岐村":[130.30898,33.56527],"姪浜町":[130.318,33.588],"残島村":[130.305,33.628],"西新町":[130.3585,33.5768]};
 document.getElementById('leg').innerHTML = Object.entries(COL).map(([k, c]) => `<span style="--c:${c}">${k}</span>`).join('') + `<span style="--c:#e3e3e3">対象外</span>`;
@@ -124,7 +125,7 @@ for (let i = 0; i < pos.count; i++) {
   const x = pos.getX(i) + TW / 2, z = pos.getZ(i) + TH / 2;
   base[i] = hAt(x, z) / MPP;                      // 標高を画素単位に
 }
-const tex = new THREE.TextureLoader().load((location.search.includes('photo') ? 'villages_photo.jpg' : 'villages.jpg') + '?v=20261222');
+const tex = new THREE.TextureLoader().load((WIDE ? 'villages_photo_wide.jpg' : location.search.includes('photo') ? 'villages_photo.jpg' : 'villages.jpg') + '?v=20261222');
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const mat = new THREE.MeshLambertMaterial({ map: tex });
 const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
@@ -249,7 +250,8 @@ addEventListener('resize', size); size();
 renderer.setAnimationLoop(() => { if (!stepFly()) ctl.update(); renderer.render(scene, cam); lr.render(scene, cam); });
 // 動画用（#shot）：画面の部品を隠し、外からカメラを動かして1コマずつ描く
 if (location.hash === '#shot') {
-  document.body.classList.add('fly', 'shot'); scene.background = new THREE.Color('#e4dccb');
+  document.body.classList.add('fly', 'shot'); scene.background = new THREE.Color(WIDE ? '#c9d6dd' : '#e4dccb');
+  if (WIDE) scene.fog = new THREE.Fog('#c9d6dd', 1800, 4200);   // 遠くを霞ませ、地図の端を見せない
   window.__shot = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); cam.lookAt(ctl.target);
     renderer.render(scene, cam); lr.render(scene, cam); };
   window.__pt = (lon, lat) => { const x = px(lon), y = py(lat); return [x - TW / 2, hAt(x, y) / MPP * (+exI.value), y - TH / 2]; };
