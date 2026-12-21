@@ -25,10 +25,17 @@ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #888;border
 .lb.lm{font-weight:600;font-size:12px;background:#17324de6;color:#fff;border-radius:999px;padding:2px 9px}
 body.nolab .lb{display:none}
 .lb.r{font-weight:600;font-size:13px;background:#1f6fa3e6;color:#fff}
+.lb.rv{color:#1f4f78;background:#ffffffcc;font-weight:700;font-size:13px}
+.lb.rv.big{font-size:17px;padding:2px 9px}
 body.fly header,body.fly #leg,body.fly #note{display:none}
 #go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font-size:18px;padding:16px 26px;background:#17324d;color:#fff;border:0;border-radius:10px;box-shadow:0 6px 24px #0004}
 #fcap{position:fixed;left:24px;bottom:24px;z-index:6;color:#fff;background:#0009;padding:6px 14px;border-radius:6px;font-size:15px;display:none}
 body.fly #fcap{display:block}
+body.shot #fcap{display:none}
+body.shot .lb{font-size:21px;padding:2px 10px}
+body.shot .lb.rv{font-size:20px}
+body.shot .lb.rv.big{font-size:28px}
+body.shot .lb.lm,body.shot .lb.m{font-size:17px}
 
 @media(max-width:700px){#note{display:none}#leg{grid-template-columns:repeat(3,auto)}h1{font-size:15px}}
 </style>
@@ -46,7 +53,7 @@ body.fly #fcap{display:block}
 </header>
 <div id="v"></div>
 <div id="leg"></div>
-<div id="note">初めは北（博多湾側）から南の脊振山地を望む向きです。ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ。建物の位置は住所からのおおよそです。</div>
+<div id="note">初めは北（博多湾側）から南の脊振山地を望む向きです。ドラッグで回転、右ドラッグ（2本指）で移動、ホイール（ピンチ）で拡大縮小。色分けは現在の町名のうち旧大字名を受け継ぐものから推定した、おおよその範囲です。灰色は早良郡志の対象外（福岡市・糸島郡など）と戦後の埋立地。<br>標高：国土地理院 標高タイル　区域：JapanCityGeoJson（国土数値情報を加工）　町名代表点：Geolonia 住所データ　川・水域：国土地理院 ベクトルタイル（現在の川筋）。建物の位置は住所からのおおよそです。</div>
 <div id="fcap"></div>
 <div id="msg">標高データを読み込んでいます…</div>
 
@@ -116,7 +123,7 @@ for (let i = 0; i < pos.count; i++) {
   const x = pos.getX(i) + TW / 2, z = pos.getZ(i) + TH / 2;
   base[i] = hAt(x, z) / MPP;                      // 標高を画素単位に
 }
-const tex = new THREE.TextureLoader().load('villages.jpg');
+const tex = new THREE.TextureLoader().load('villages.jpg?v=20261221');
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 const mat = new THREE.MeshLambertMaterial({ map: tex });
 const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
@@ -131,6 +138,10 @@ function addLabel(text, lon, lat, cls = '') {
   o.userData = { x, y }; scene.add(o); labels.push(o);
 }
 Object.entries(LAB).forEach(([k, [lon, lat]]) => addLabel(k, lon, lat));
+// 川の名前（位置は国土地理院ベクトルタイルの注記から）
+[['室見川', 130.3246, 33.5518, 'big'], ['室見川', 130.3257, 33.4901, ''], ['室見川', 130.3432, 33.5913, ''],
+ ['椎原川', 130.3476, 33.4828, ''], ['小笠木川', 130.3527, 33.4958, ''], ['金屑川', 130.3385, 33.5688, ''], ['日向川', 130.3159, 33.5424, '']]
+  .forEach(([n, lon, lat, c]) => addLabel(n, lon, lat, 'rv ' + c));
 // 油山：近くの最高点に置く
 { let best = [0, 0, -1]; const cx = px(130.37), cy = py(33.52);
   for (let y = cy - 120; y < cy + 120; y += 2) for (let x = cx - 120; x < cx + 120; x += 2) { const h = hAt(x, y); if (h > best[2]) best = [x, y, h]; }
@@ -235,6 +246,13 @@ addEventListener('hashchange', () => location.reload());
 function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
 renderer.setAnimationLoop(() => { if (!stepFly()) ctl.update(); renderer.render(scene, cam); lr.render(scene, cam); });
+// 動画用（#shot）：画面の部品を隠し、外からカメラを動かして1コマずつ描く
+if (location.hash === '#shot') {
+  document.body.classList.add('fly', 'shot'); scene.background = new THREE.Color('#e4dccb');
+  window.__shot = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); cam.lookAt(ctl.target);
+    renderer.render(scene, cam); lr.render(scene, cam); };
+  window.__pt = (lon, lat) => { const x = px(lon), y = py(lat); return [x - TW / 2, hAt(x, y) / MPP * (+exI.value), y - TH / 2]; };
+}
 </script>
 </body>
 </html>
